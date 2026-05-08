@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalini Subramaniam — Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a0a00;
+  --ink-muted: #6B5C52;
+  --ink-faint: #9C8880;
+  --surface: #FFF8F5;
+  --surface-2: #FDEEE8;
+  --border: rgba(200,90,50,0.1);
+  --accent: #c94a1a;
+  --accent-light: #FDEEE8;
+  --accent-mid: #ee6030;
+  --gold: #B45309;
+  --gold-light: #FEF3C7;
+  --sidebar-start: #ff6a00;
+  --sidebar-end: #ee0979;
+  --white: #ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--surface);
+  color:var(--ink);
+  display:flex;
+  min-height:100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:260px;
+  height:100vh;
+  position:fixed;
+  top:0;left:0;
+  background:linear-gradient(160deg,var(--sidebar-start),var(--sidebar-end));
+  display:flex;
+  flex-direction:column;
+  z-index:100;
+  overflow:hidden;
+}
+
+.sidebar::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+.sidebar-top{
+  padding:32px 24px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  position:relative;
+}
+
+.photo-ring{
+  width:90px;height:90px;
+  border-radius:50%;
+  border:3px solid rgba(255,255,255,0.6);
+  padding:3px;
+  margin-bottom:14px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.2);
+  flex-shrink:0;
+}
+
+.photo-ring img{
+  width:100%;height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+}
+
+.photo-placeholder{
+  width:100%;height:100%;
+  border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Serif Display',serif;
+  font-size:26px;
+  color:rgba(255,255,255,0.9);
+}
+
+.sidebar-name{
+  font-family:'DM Serif Display',serif;
+  font-size:18px;
+  color:#fff;
+  line-height:1.3;
+  margin-bottom:5px;
+}
+
+.sidebar-title{
+  font-size:10.5px;
+  color:rgba(255,255,255,0.65);
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  font-weight:500;
+  line-height:1.5;
+  max-width:180px;
+}
+
+.sidebar-nav{
+  padding:20px 14px;
+  flex:1;
+  overflow-y:auto;
+}
+
+.nav-label{
+  font-size:9.5px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+  padding:0 10px;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+.nav-link{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  color:rgba(255,255,255,0.65);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:400;
+  margin-bottom:2px;
+  transition:all 0.22s;
+  position:relative;
+}
+
+.nav-link:hover{color:#fff;background:rgba(255,255,255,0.12);}
+
+.nav-link.active{
+  color:#fff;
+  background:rgba(255,255,255,0.18);
+  font-weight:500;
+}
+
+.nav-link.active::before{
+  content:'';
+  position:absolute;
+  left:0;top:50%;
+  transform:translateY(-50%);
+  width:3px;height:20px;
+  background:#fff;
+  border-radius:0 3px 3px 0;
+  opacity:0.9;
+}
+
+.nav-link svg{width:15px;height:15px;flex-shrink:0;opacity:0.8;}
+.nav-link.active svg,.nav-link:hover svg{opacity:1;}
+
+.sidebar-footer{
+  padding:16px 24px;
+  border-top:1px solid rgba(255,255,255,0.15);
+  position:relative;
+}
+
+.availability-badge{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;color:rgba(255,255,255,0.65);
+}
+
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#fff;opacity:0.9;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,0.2);}
+  50%{box-shadow:0 0 0 5px rgba(255,255,255,0.08);}
+}
+
+/* ── MAIN ── */
+.main{
+  margin-left:260px;
+  width:calc(100% - 260px);
+}
+
+/* ── FULL-PAGE SECTIONS ── */
+.page{
+  min-height:100vh;
+  padding:52px 56px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  opacity:0;
+  animation:fadeIn 0.6s forwards;
+}
+
+.page:last-child{border-bottom:none;}
+.page:nth-child(1){animation-delay:0.1s;}
+.page:nth-child(2){animation-delay:0.05s;}
+.page:nth-child(3){animation-delay:0.05s;}
+.page:nth-child(4){animation-delay:0.05s;}
+.page:nth-child(5){animation-delay:0.05s;}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:none;}
+}
+
+/* ── SECTION LABEL ── */
+.section-label{
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--accent-mid);
+  font-weight:600;
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:28px;
+}
+
+.section-label::before{
+  content:'';
+  display:inline-block;
+  width:24px;height:2px;
+  background:linear-gradient(90deg,var(--sidebar-start),var(--sidebar-end));
+  border-radius:2px;
+}
+
+/* ── HERO ── */
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;
+  background:var(--accent-light);
+  padding:5px 14px;border-radius:20px;
+  margin-bottom:22px;
+  border:1px solid rgba(200,90,50,0.15);
+}
+
+.hero-eyebrow span{opacity:0.55;}
+
+.hero-headline{
+  font-family:'DM Serif Display',serif;
+  font-size:44px;line-height:1.15;
+  color:var(--ink);
+  max-width:640px;
+  margin-bottom:20px;
+}
+
+.hero-headline em{
+  font-style:italic;
+  background:linear-gradient(90deg,var(--sidebar-start),var(--sidebar-end));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-bio{
+  font-size:15px;color:var(--ink-muted);
+  line-height:1.8;max-width:580px;
+  margin-bottom:32px;
+}
+
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:9px;
+  font-size:13px;font-weight:500;
+  text-decoration:none;cursor:pointer;border:none;
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.22s;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--sidebar-start),var(--sidebar-end));
+  color:#fff;
+  box-shadow:0 4px 14px rgba(238,9,121,0.25);
+}
+
+.btn-primary:hover{box-shadow:0 6px 20px rgba(238,9,121,0.38);transform:translateY(-1px);}
+
+.btn-outline{
+  background:transparent;
+  color:var(--ink);
+  border:1px solid rgba(200,90,50,0.2);
+}
+
+.btn-outline:hover{background:var(--accent-light);border-color:rgba(200,90,50,0.35);transform:translateY(-1px);}
+
+/* ── STATS ── */
+.stats-bar{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:40px;
+}
+
+.stat-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px 20px;
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.22s,box-shadow 0.22s;
+}
+
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(238,96,48,0.1);}
+
+.stat-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--sidebar-start),var(--sidebar-end));
+}
+
+.stat-num{
+  font-family:'DM Serif Display',serif;
+  font-size:34px;color:var(--ink);line-height:1;margin-bottom:6px;
+}
+
+.stat-label{font-size:12px;color:var(--ink-faint);font-weight:500;}
+
+/* ── TIMELINE ── */
+.timeline{
+  position:relative;
+  padding-left:28px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:0;top:8px;bottom:8px;
+  width:1.5px;
+  background:linear-gradient(to bottom,var(--sidebar-start),rgba(238,9,121,0.12));
+}
+
+.timeline-item{
+  position:relative;
+  padding:24px 26px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  transition:transform 0.22s,box-shadow 0.22s;
+}
+
+.timeline-item:hover{transform:translateX(4px);box-shadow:0 8px 24px rgba(238,96,48,0.09);}
+
+.timeline-item::before{
+  content:'';
+  position:absolute;
+  left:-34px;top:28px;
+  width:11px;height:11px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--sidebar-start),var(--sidebar-end));
+  border:2px solid var(--surface);
+  box-shadow:0 0 0 2px var(--sidebar-start);
+}
+
+.job-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin-bottom:10px;
+}
+
+.job-title{font-size:15.5px;font-weight:600;color:var(--ink);}
+
+.job-company{
+  font-size:12.5px;font-weight:500;margin-top:2px;
+  background:linear-gradient(90deg,var(--sidebar-start),var(--sidebar-end));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.job-meta{text-align:right;}
+
+.job-period{
+  font-size:11px;color:var(--accent);
+  background:var(--accent-light);
+  padding:4px 10px;border-radius:20px;
+  font-weight:500;white-space:nowrap;
+  border:1px solid rgba(200,90,50,0.15);
+  display:inline-block;
+}
+
+.job-location{font-size:11px;color:var(--ink-faint);margin-top:5px;}
+
+.job-desc{font-size:13.5px;color:var(--ink-muted);line-height:1.65;margin-bottom:12px;}
+
+.job-tags{display:flex;flex-wrap:wrap;gap:6px;}
+
+.tag{
+  font-size:11px;font-weight:500;
+  padding:4px 10px;border-radius:20px;
+  background:var(--surface-2);color:var(--accent);
+  border:1px solid rgba(200,90,50,0.1);
+}
+
+.tag-gold{background:var(--gold-light);color:var(--gold);border-color:rgba(180,83,9,0.15);}
+
+/* ── SKILLS 3x2 ── */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.skill-group{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  transition:transform 0.22s,box-shadow 0.22s;
+}
+
+.skill-group:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(238,96,48,0.09);}
+
+.skill-group-title{
+  font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+
+.skill-group-title span{
+  width:6px;height:6px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sidebar-start),var(--sidebar-end));
+  flex-shrink:0;
+}
+
+.skill-pill{
+  display:inline-block;
+  font-size:12px;font-weight:500;
+  color:var(--ink-muted);
+  background:var(--surface-2);
+  padding:5px 11px;border-radius:6px;
+  margin:3px;
+  transition:all 0.2s;
+  border:1px solid transparent;
+}
+
+.skill-pill:hover{background:var(--accent-light);color:var(--accent);border-color:rgba(200,90,50,0.15);}
+
+/* ── EDU + AWARDS MERGED ── */
+.edu-awards-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:36px;
+  align-items:start;
+}
+
+.sub-section-label{
+  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:600;
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+
+.sub-section-label::before{
+  content:'';
+  width:16px;height:2px;
+  background:linear-gradient(90deg,var(--sidebar-start),var(--sidebar-end));
+  border-radius:2px;flex-shrink:0;
+}
+
+.edu-stack{display:flex;flex-direction:column;gap:14px;}
+
+.edu-card{
+  background:var(--white);border:1px solid var(--border);border-radius:14px;padding:22px;
+  transition:transform 0.22s,box-shadow 0.22s;
+}
+
+.edu-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(238,96,48,0.09);}
+
+.edu-degree{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+
+.edu-field{
+  font-size:12.5px;font-weight:500;margin-bottom:4px;
+  background:linear-gradient(90deg,var(--sidebar-start),var(--sidebar-end));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.edu-school{font-size:12.5px;color:var(--ink-muted);margin-bottom:10px;}
+
+.edu-year{
+  font-size:11px;color:var(--accent);
+  background:var(--accent-light);
+  padding:3px 10px;border-radius:20px;font-weight:500;
+  display:inline-block;border:1px solid rgba(200,90,50,0.15);
+}
+
+.awards-stack{display:flex;flex-direction:column;gap:14px;}
+
+.award-card{
+  background:var(--white);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;display:flex;align-items:center;gap:14px;
+  transition:transform 0.22s,box-shadow 0.22s;
+}
+
+.award-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(238,96,48,0.09);}
+
+.award-icon{
+  width:42px;height:42px;flex-shrink:0;border-radius:10px;
+  background:var(--gold-light);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+
+.award-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.award-org{font-size:12px;color:var(--ink-faint);}
+
+/* ── CONTACT ── */
+.contact-wrap{
+  background:linear-gradient(135deg,var(--sidebar-start),var(--sidebar-end));
+  border-radius:20px;
+  padding:48px;
+  display:flex;flex-wrap:wrap;gap:36px;
+  align-items:center;justify-content:space-between;
+}
+
+.contact-cta-text{
+  font-family:'DM Serif Display',serif;
+  font-size:30px;color:#fff;line-height:1.3;max-width:380px;
+}
+
+.contact-cta-text em{font-style:italic;opacity:0.85;}
+
+.contact-links{display:flex;flex-direction:column;gap:12px;}
+
+.contact-link{
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;padding:14px 18px;border-radius:12px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+  transition:all 0.22s;min-width:270px;
+}
+
+.contact-link:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.35);transform:translateX(4px);}
+
+.contact-link-icon{
+  width:36px;height:36px;border-radius:9px;
+  background:rgba(255,255,255,0.18);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+.contact-link-icon svg{width:18px;height:18px;}
+
+.contact-link-label{font-size:10px;color:rgba(255,255,255,0.55);margin-bottom:2px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;}
+.contact-link-value{font-size:13px;color:#fff;font-weight:500;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:980px){
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+  .skills-grid{grid-template-columns:repeat(2,1fr);}
+  .edu-awards-layout{grid-template-columns:1fr;}
+}
+
+@media(max-width:680px){
+  body{flex-direction:column;}
+  .sidebar{width:100%;height:auto;position:static;}
+  .main{margin-left:0;width:100%;}
+  .page{padding:36px 22px;min-height:auto;}
+  .hero-headline{font-size:30px;}
+  .stats-bar,.skills-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="photo-ring">
+      <!-- To add your photo: replace the div below with <img src="your-photo.jpg" alt="Shalini Subramaniam"> -->
+      <div class="photo-placeholder"><img src="shalu.jpg" alt="Shalini Subramaniam"></div>
+    </div>
+    <div class="sidebar-name">Shalini Subramaniam</div>
+    <div class="sidebar-title">Operations &amp; Compliance Professional</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">Navigate</div>
+    <a href="#summary" class="nav-link active">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+      Summary
+    </a>
+    <a href="#experience" class="nav-link">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Experience
+    </a>
+    <a href="#skills" class="nav-link">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      Skills &amp; Expertise
+    </a>
+    <a href="#edu-awards" class="nav-link">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+      Education &amp; Awards
+    </a>
+    <a href="#contact" class="nav-link">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      Contact
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="availability-badge">
+      <div class="dot"></div>
+      Open to opportunities
+    </div>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+  <!-- PAGE 1 · SUMMARY -->
+  <section id="summary" class="page">
+    <div class="hero-eyebrow">
+      <span>6+ Years Experience</span>
+      · Operations &amp; Process Professional
+    </div>
+    <h1 class="hero-headline">
+      Turning complex operations into <em>seamless outcomes.</em>
+    </h1>
+    <p class="hero-bio">
+      Detail-oriented professional with a strong track record across recruitment operations, clinical payments, compliance, and customer process management. Known for delivering accuracy under SLA pressure, improving workflows, and building trust with stakeholders across global teams.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Get in Touch
+      </a>
+      <a href="https://www.linkedin.com/in/shalini-sundar-52180535b/" target="_blank" class="btn btn-outline">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Industry Domains</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Tools &amp; Platforms</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Recognitions</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 · EXPERIENCE -->
+  <section id="experience" class="page">
+    <div class="section-label">Work Experience</div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Branch Coordinator</div>
+            <div class="job-company">Konnect Recruit · United Kingdom</div>
+          </div>
+          <div class="job-meta">
+            <div class="job-period">Sep 2025 – Present</div>
+            <div class="job-location">Southampton, United Kingdom</div>
+          </div>
+        </div>
+        <p class="job-desc">Oversee end-to-end branch operations including timesheet processing, payroll reconciliation, and compliance management for a UK-based staffing firm. Manage contractor onboarding, SLA reporting, and coordinate with hiring managers throughout the recruitment lifecycle.</p>
+        <div class="job-tags">
+          <span class="tag">Timesheets</span><span class="tag">Payroll</span><span class="tag">Compliance</span><span class="tag">Onboarding</span><span class="tag">Reporting</span><span class="tag">Stakeholder Coordination</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Investigator Payment Associate</div>
+            <div class="job-company">ICON PLC · Clinical Research</div>
+          </div>
+          <div class="job-meta">
+            <div class="job-period">2022 – 2025</div>
+            <div class="job-location">Chennai, India</div>
+          </div>
+        </div>
+        <p class="job-desc">Managed clinical trial investigator payments across multiple studies using Oracle-based workflows. Responsible for payment processing, reconciliation, dispute resolution, and audit support across cross-functional global study teams.</p>
+        <div class="job-tags">
+          <span class="tag">Oracle</span><span class="tag">Payment Processing</span><span class="tag">Reconciliation</span><span class="tag">Audit Support</span><span class="tag">Clinical Trials</span><span class="tag tag-gold">⭐ Star Performer</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Senior Process Executive</div>
+            <div class="job-company">Hexaware Technologies · BPO</div>
+          </div>
+          <div class="job-meta">
+            <div class="job-period">2020 – 2021</div>
+            <div class="job-location">Chennai, India</div>
+          </div>
+        </div>
+        <p class="job-desc">Led customer-facing operations with high accuracy in data verification and SLA adherence. Mentored junior team members, handled escalations, and drove process improvement initiatives that reduced turnaround time across key workflows.</p>
+        <div class="job-tags">
+          <span class="tag">SLA Management</span><span class="tag">Data Verification</span><span class="tag">Escalation Handling</span><span class="tag">Team Mentoring</span><span class="tag tag-gold">🏆 Agility Award</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Process Executive</div>
+            <div class="job-company">Tata Consultancy Services (TCS)</div>
+          </div>
+          <div class="job-meta">
+            <div class="job-period">2008 – 2011</div>
+            <div class="job-location">Chennai, India</div>
+          </div>
+        </div>
+        <p class="job-desc">Delivered banking operations support including customer service, transaction processing, and reporting. Promoted within tenure for consistently exceeding performance benchmarks and contributing to team-level process improvements.</p>
+        <div class="job-tags">
+          <span class="tag">Banking Operations</span><span class="tag">Customer Service</span><span class="tag">Process Improvement</span><span class="tag">Reporting</span><span class="tag tag-gold">📈 Promoted</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAGE 3 · SKILLS -->
+  <section id="skills" class="page">
+    <div class="section-label">Skills &amp; Expertise</div>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span></span>Process &amp; Operations</div>
+        <span class="skill-pill">Process Management</span>
+        <span class="skill-pill">SLA Management</span>
+        <span class="skill-pill">Workflow Optimisation</span>
+        <span class="skill-pill">Quality Assurance</span>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span></span>Finance &amp; Compliance</div>
+        <span class="skill-pill">Payroll Processing</span>
+        <span class="skill-pill">Reconciliation</span>
+        <span class="skill-pill">Audit Support</span>
+        <span class="skill-pill">Regulatory Compliance</span>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span></span>Tools &amp; Systems</div>
+        <span class="skill-pill">Oracle</span>
+        <span class="skill-pill">Power BI</span>
+        <span class="skill-pill">MS Excel (Advanced)</span>
+        <span class="skill-pill">Salesforce</span>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span></span>Stakeholder &amp; Collaboration</div>
+        <span class="skill-pill">Stakeholder Management</span>
+        <span class="skill-pill">Cross-team Coordination</span>
+        <span class="skill-pill">Client Communication</span>
+        <span class="skill-pill">Escalation Handling</span>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span></span>Reporting &amp; Analytics</div>
+        <span class="skill-pill">Data Reporting</span>
+        <span class="skill-pill">KPI Tracking</span>
+        <span class="skill-pill">Dashboard Creation</span>
+        <span class="skill-pill">Root Cause Analysis</span>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title"><span></span>Recruitment Operations</div>
+        <span class="skill-pill">Candidate Onboarding</span>
+        <span class="skill-pill">Timesheet Management</span>
+        <span class="skill-pill">Compliance Checks</span>
+        <span class="skill-pill">Contractor Management</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAGE 4 · EDUCATION + AWARDS -->
+  <section id="edu-awards" class="page">
+    <div class="section-label">Education &amp; Recognition</div>
+    <div class="edu-awards-layout">
+
+      <div>
+        <div class="sub-section-label">Education</div>
+        <div class="edu-stack">
+          <div class="edu-card">
+            <div class="edu-degree">Master of Business Administration</div>
+            <div class="edu-field">Human Resources Management</div>
+            <div class="edu-school">University of Madras</div>
+            <div class="edu-year">Postgraduate</div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-degree">Bachelor of Commerce</div>
+            <div class="edu-field">Finance</div>
+            <div class="edu-school">University of Madras</div>
+            <div class="edu-year">Undergraduate</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sub-section-label">Awards &amp; Recognition</div>
+        <div class="awards-stack">
+          <div class="award-card">
+            <div class="award-icon">⭐</div>
+            <div>
+              <div class="award-title">Star Performer Award</div>
+              <div class="award-org">ICON PLC — Clinical Research Division</div>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🏆</div>
+            <div>
+              <div class="award-title">Agility Award</div>
+              <div class="award-org">Hexaware Technologies</div>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">🤝</div>
+            <div>
+              <div class="award-title">Best Collaboration Award</div>
+              <div class="award-org">Cross-functional team recognition</div>
+            </div>
+          </div>
+          <div class="award-card">
+            <div class="award-icon">📈</div>
+            <div>
+              <div class="award-title">Merit Promotion</div>
+              <div class="award-org">Tata Consultancy Services</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAGE 5 · CONTACT -->
+  <section id="contact" class="page">
+    <div class="contact-wrap">
+      <div>
+        <div class="contact-cta-text">
+          Let's connect and <em>explore opportunities</em> together.
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/shalini-sundar-52180535b/" target="_blank" class="contact-link">
+          <div class="contact-link-icon">
+            <svg fill="#fff" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/in/shalini-subramaniam</div>
+          </div>
+        </a>
+        <a href="mailto:srishalu.sundar@email.com" class="contact-link">
+          <div class="contact-link-icon">
+            <svg fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">srishalu.sundar@email.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Scroll-spy: pick the section with the largest intersection ratio
+const pages = document.querySelectorAll('.page[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function setActive(id){
+  navLinks.forEach(l => l.classList.remove('active'));
+  const a = document.querySelector(`.nav-link[href="#${id}"]`);
+  if(a) a.classList.add('active');
+}
+
+const ratios = new Map();
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => ratios.set(e.target.id, e.intersectionRatio));
+  let best = null, bestR = 0;
+  ratios.forEach((r, id) => { if(r > bestR){ bestR = r; best = id; } });
+  if(best) setActive(best);
+}, {threshold:[0, 0.1, 0.25, 0.5, 0.75, 1]});
+
+pages.forEach(p => { ratios.set(p.id, 0); io.observe(p); });
+
+// Smooth scroll via nav clicks
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
